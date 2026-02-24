@@ -180,6 +180,12 @@ const AUTH_CHOICE_GROUP_DEFS: {
     choices: ["cloudflare-ai-gateway-api-key"],
   },
   {
+    value: "bitdeerai",
+    label: "Bitdeer AI",
+    hint: "API key",
+    choices: ["bitdeerai-api-key"],
+  },
+  {
     value: "custom",
     label: "Custom Provider",
     hint: "Any OpenAI or Anthropic compatible endpoint",
@@ -296,6 +302,11 @@ const BASE_AUTH_CHOICE_OPTIONS: ReadonlyArray<AuthChoiceOption> = [
     value: "minimax-api-lightning",
     label: "MiniMax M2.5 Lightning",
     hint: "Faster, higher output cost",
+  },
+  {
+    value: "bitdeerai-api-key",
+    label: "Bitdeer AI API key",
+    hint: "OpenAI-compatible inference (api-inference.bitdeer.ai)",
   },
   { value: "custom-api-key", label: "Custom Provider" },
 ];

@@ -11,6 +11,7 @@ import { applyGoogleGeminiModelDefault } from "../../google-gemini-model-default
 import { applyPrimaryModel } from "../../model-picker.js";
 import {
   applyAuthProfileConfig,
+  applyBitdeeraiConfig,
   applyCloudflareAiGatewayConfig,
   applyKilocodeConfig,
   applyQianfanConfig,
@@ -33,6 +34,7 @@ import {
   applyXiaomiConfig,
   applyZaiConfig,
   setAnthropicApiKey,
+  setBitdeeraiApiKey,
   setCloudflareAiGatewayConfig,
   setQianfanApiKey,
   setGeminiApiKey,
@@ -375,6 +377,29 @@ export async function applyNonInteractiveAuthChoice(params: {
       runtime.log(`Saved BYTEPLUS_API_KEY to ${shortenHomePath(result.path)}`);
     }
     return applyPrimaryModel(nextConfig, "byteplus-plan/ark-code-latest");
+  }
+
+  if (authChoice === "bitdeerai-api-key") {
+    const resolved = await resolveNonInteractiveApiKey({
+      provider: "bitdeerai",
+      cfg: baseConfig,
+      flagValue: opts.bitdeeraiApiKey,
+      flagName: "--bitdeerai-api-key",
+      envVar: "BITDEERAI_API_KEY",
+      runtime,
+    });
+    if (!resolved) {
+      return null;
+    }
+    if (resolved.source !== "profile") {
+      setBitdeeraiApiKey(resolved.key);
+    }
+    nextConfig = applyAuthProfileConfig(nextConfig, {
+      profileId: "bitdeerai:default",
+      provider: "bitdeerai",
+      mode: "api_key",
+    });
+    return applyBitdeeraiConfig(nextConfig);
   }
 
   if (authChoice === "qianfan-api-key") {

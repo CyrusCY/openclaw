@@ -155,6 +155,7 @@ export async function modelsStatusCommand(
     "zai",
     "mistral",
     "synthetic",
+    "bitdeerai",
   ];
   for (const provider of envProbeProviders) {
     if (resolveEnvApiKey(provider)) {

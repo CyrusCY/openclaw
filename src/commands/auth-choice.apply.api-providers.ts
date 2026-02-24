@@ -21,6 +21,8 @@ import {
 } from "./google-gemini-model-default.js";
 import {
   applyAuthProfileConfig,
+  applyBitdeeraiConfig,
+  applyBitdeeraiProviderConfig,
   applyCloudflareAiGatewayConfig,
   applyCloudflareAiGatewayProviderConfig,
   applyKilocodeConfig,
@@ -51,6 +53,7 @@ import {
   applyXiaomiProviderConfig,
   applyZaiConfig,
   applyZaiProviderConfig,
+  BITDEERAI_DEFAULT_MODEL_REF,
   CLOUDFLARE_AI_GATEWAY_DEFAULT_MODEL_REF,
   KILOCODE_DEFAULT_MODEL_REF,
   LITELLM_DEFAULT_MODEL_REF,
@@ -63,6 +66,7 @@ import {
   VENICE_DEFAULT_MODEL_REF,
   VERCEL_AI_GATEWAY_DEFAULT_MODEL_REF,
   XIAOMI_DEFAULT_MODEL_REF,
+  setBitdeeraiApiKey,
   setCloudflareAiGatewayConfig,
   setQianfanApiKey,
   setGeminiApiKey,
@@ -103,6 +107,7 @@ const API_KEY_TOKEN_PROVIDER_AUTH_CHOICE: Record<string, AuthChoice> = {
   opencode: "opencode-zen",
   kilocode: "kilocode-api-key",
   qianfan: "qianfan-api-key",
+  bitdeerai: "bitdeerai-api-key",
 };
 
 const ZAI_AUTH_CHOICE_ENDPOINT: Partial<
@@ -293,6 +298,23 @@ const SIMPLE_API_KEY_PROVIDER_FLOWS: Partial<Record<AuthChoice, SimpleApiKeyProv
     applyDefaultConfig: applyKilocodeConfig,
     applyProviderConfig: applyKilocodeProviderConfig,
     noteDefault: KILOCODE_DEFAULT_MODEL_REF,
+  },
+  "bitdeerai-api-key": {
+    provider: "bitdeerai",
+    profileId: "bitdeerai:default",
+    expectedProviders: ["bitdeerai"],
+    envLabel: "BITDEERAI_API_KEY",
+    promptMessage: "Enter Bitdeer AI API key",
+    setCredential: setBitdeeraiApiKey,
+    defaultModel: BITDEERAI_DEFAULT_MODEL_REF,
+    applyDefaultConfig: applyBitdeeraiConfig,
+    applyProviderConfig: applyBitdeeraiProviderConfig,
+    noteDefault: BITDEERAI_DEFAULT_MODEL_REF,
+    noteMessage: [
+      "Bitdeer AI provides OpenAI-compatible model inference.",
+      "Get your API key from the Bitdeer AI Studio Console at: https://www.bitdeer.ai",
+    ].join("\n"),
+    noteTitle: "Bitdeer AI",
   },
   "synthetic-api-key": {
     provider: "synthetic",

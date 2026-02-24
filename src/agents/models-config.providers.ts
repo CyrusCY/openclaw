@@ -46,6 +46,11 @@ import {
   SYNTHETIC_MODEL_CATALOG,
 } from "./synthetic-models.js";
 import {
+  BITDEERAI_BASE_URL,
+  BITDEERAI_MODEL_CATALOG,
+  buildBitdeeraiModelDefinition,
+} from "./bitdeerai-models.js";
+import {
   TOGETHER_BASE_URL,
   TOGETHER_MODEL_CATALOG,
   buildTogetherModelDefinition,
@@ -182,6 +187,8 @@ const QIANFAN_DEFAULT_COST = {
   cacheRead: 0,
   cacheWrite: 0,
 };
+
+export const BITDEERAI_DEFAULT_MODEL_ID = "MiniMaxAI/MiniMax-M2.5";
 
 const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 const NVIDIA_DEFAULT_MODEL_ID = "nvidia/llama-3.1-nemotron-70b-instruct";
@@ -741,6 +748,14 @@ export function buildQianfanProvider(): ProviderConfig {
   };
 }
 
+export function buildBitdeeraiProvider(): ProviderConfig {
+  return {
+    baseUrl: BITDEERAI_BASE_URL,
+    api: "openai-completions",
+    models: BITDEERAI_MODEL_CATALOG.map(buildBitdeeraiModelDefinition),
+  };
+}
+
 export function buildNvidiaProvider(): ProviderConfig {
   return {
     baseUrl: NVIDIA_BASE_URL,
@@ -971,6 +986,13 @@ export async function resolveImplicitProviders(params: {
     resolveApiKeyFromProfiles({ provider: "openrouter", store: authStore });
   if (openrouterKey) {
     providers.openrouter = { ...buildOpenrouterProvider(), apiKey: openrouterKey };
+  }
+
+  const bitdeeraiKey =
+    resolveEnvApiKeyVarName("bitdeerai") ??
+    resolveApiKeyFromProfiles({ provider: "bitdeerai", store: authStore });
+  if (bitdeeraiKey) {
+    providers.bitdeerai = { ...buildBitdeeraiProvider(), apiKey: bitdeeraiKey };
   }
 
   const nvidiaKey =

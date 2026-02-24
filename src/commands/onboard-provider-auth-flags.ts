@@ -25,6 +25,7 @@ type OnboardProviderAuthOptionKey = keyof Pick<
   | "qianfanApiKey"
   | "volcengineApiKey"
   | "byteplusApiKey"
+  | "bitdeeraiApiKey"
 >;
 
 export type OnboardProviderAuthFlag = {
@@ -197,5 +198,12 @@ export const ONBOARD_PROVIDER_AUTH_FLAGS: ReadonlyArray<OnboardProviderAuthFlag>
     cliFlag: "--byteplus-api-key",
     cliOption: "--byteplus-api-key <key>",
     description: "BytePlus API key",
+  },
+  {
+    optionKey: "bitdeeraiApiKey",
+    authChoice: "bitdeerai-api-key",
+    cliFlag: "--bitdeerai-api-key",
+    cliOption: "--bitdeerai-api-key <key>",
+    description: "Bitdeer AI API key",
   },
 ];

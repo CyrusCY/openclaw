@@ -4,6 +4,11 @@ import {
   HUGGINGFACE_MODEL_CATALOG,
 } from "../agents/huggingface-models.js";
 import {
+  BITDEERAI_BASE_URL,
+  BITDEERAI_MODEL_CATALOG,
+  buildBitdeeraiModelDefinition,
+} from "../agents/bitdeerai-models.js";
+import {
   buildKilocodeProvider,
   buildKimiCodingProvider,
   buildQianfanProvider,
@@ -32,6 +37,7 @@ import type { OpenClawConfig } from "../config/config.js";
 import type { ModelApi } from "../config/types.models.js";
 import { KILOCODE_BASE_URL } from "../providers/kilocode-shared.js";
 import {
+  BITDEERAI_DEFAULT_MODEL_REF,
   HUGGINGFACE_DEFAULT_MODEL_REF,
   KILOCODE_DEFAULT_MODEL_REF,
   MISTRAL_DEFAULT_MODEL_REF,
@@ -572,4 +578,26 @@ export function applyQianfanProviderConfig(cfg: OpenClawConfig): OpenClawConfig 
 export function applyQianfanConfig(cfg: OpenClawConfig): OpenClawConfig {
   const next = applyQianfanProviderConfig(cfg);
   return applyAgentDefaultModelPrimary(next, QIANFAN_DEFAULT_MODEL_REF);
+}
+
+export function applyBitdeeraiProviderConfig(cfg: OpenClawConfig): OpenClawConfig {
+  const models = { ...cfg.agents?.defaults?.models };
+  models[BITDEERAI_DEFAULT_MODEL_REF] = {
+    ...models[BITDEERAI_DEFAULT_MODEL_REF],
+    alias: models[BITDEERAI_DEFAULT_MODEL_REF]?.alias ?? "Bitdeer AI",
+  };
+
+  const bitdeeraiModels = BITDEERAI_MODEL_CATALOG.map(buildBitdeeraiModelDefinition);
+  return applyProviderConfigWithModelCatalog(cfg, {
+    agentModels: models,
+    providerId: "bitdeerai",
+    api: "openai-completions",
+    baseUrl: BITDEERAI_BASE_URL,
+    catalogModels: bitdeeraiModels,
+  });
+}
+
+export function applyBitdeeraiConfig(cfg: OpenClawConfig): OpenClawConfig {
+  const next = applyBitdeeraiProviderConfig(cfg);
+  return applyAgentDefaultModelPrimary(next, BITDEERAI_DEFAULT_MODEL_REF);
 }
